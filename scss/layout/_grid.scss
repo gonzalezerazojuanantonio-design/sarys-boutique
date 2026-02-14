@@ -1,0 +1,69 @@
+@use '../abstracts/variables' as *;
+
+// Contenedor principal
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    // Móvil: 100px abajo para librar la barra
+    padding: 20px 5% 100px 5%; 
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    @media (min-width: 1024px) {
+        flex-direction: row;
+        align-items: flex-start;
+        // PC: Aquí estaba el error. Le ponemos 120px para que las 
+        // tarjetas suban lo suficiente y no choquen con la barra.
+        padding: 20px 5% 120px 5%; 
+    }
+}
+
+// Columna de Filtros
+.filters {
+    width: 100%;
+    background-color: $color-bg-light;
+    padding: 20px;
+    border-radius: 8px;
+
+    @media (min-width: 1024px) {
+        width: 250px; // Ancho fijo en PC
+        position: sticky;
+        top: 20px; // Se queda fijo al hacer scroll
+    }
+
+    h3 {
+        margin-bottom: 15px;
+        font-size: 1.1rem;
+        color: $color-text-main;
+    }
+
+    input[type="range"] {
+        width: 100%;
+        margin-top: 10px;
+    }
+}
+
+// La Cuadrícula de Productos
+.products {
+    flex: 1; // Ocupa el resto del espacio disponible
+}
+
+.product-grid {
+    display: grid;
+    // Móvil: 2 columnas mínimo (estilo SHEIN)
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 15px;
+
+    // Tablets: 3 columnas
+    @media (min-width: 768px) {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 20px;
+    }
+
+    // Pantallas Grandes: 4 o 5 columnas
+    @media (min-width: 1200px) {
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 30px;
+    }
+}

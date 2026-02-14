@@ -1,0 +1,72 @@
+@use '../abstracts/variables' as *;
+
+.cart-summary {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: $color-white;
+    padding: 15px 25px;
+    border-radius: 50px; // Forma de píldora, muy moderna
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    z-index: 1000; // Para que siempre esté por encima de las fotos
+    border: 1px solid $color-primary-light;
+
+    &__icon {
+        font-size: 1.2rem;
+        position: relative;
+
+        #cartCount {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background-color: $color-primary;
+            color: $color-white;
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-weight: bold;
+        }
+    }
+
+    &__btn {
+        background-color: $color-primary;
+        color: $color-white;
+        padding: 10px 20px;
+        border-radius: 25px;
+        font-weight: bold;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+        transition: background 0.3s;
+
+        &:hover {
+            background-color: $color-primary-dark;
+        }
+    }
+}
+
+.cart-summary {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000; // Asegura que siempre esté arriba
+    background-color: $color-white;
+    box-shadow: 0 -4px 10px rgba(0,0,0,0.1); // Sombra hacia ARRIBA para que se note la separación
+    
+    // Si estás usando Flexbox para los elementos internos:
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 5%;
+
+    @media (max-width: 480px) {
+        padding: 8px 5%; // Más delgado en móviles pequeños
+    }
+}

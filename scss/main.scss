@@ -1,0 +1,13 @@
+// scss/main.scss
+
+// 1. PRIMERO SIEMPRE LAS VARIABLES (Aquí es donde defines los colores)
+@use 'abstracts/variables';
+
+// 2. DESPUÉS EL RESET (Aquí es donde los usas)
+@use 'base/reset';
+
+// 3. LUEGO EL RESTO
+@use 'layout/header';
+@use 'layout/grid';
+@use 'components/card';
+@use 'components/cart'

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sary's Boutique | Moda Femenina</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="location-bar">
+        <p>📍 Santa Ana Centro: 8a Av. Sur, entre 1a y 3a Calle Pte. (Frente al Basurero Central)</p>
+    </div>
+
+    <header class="header">
+        <div class="header__logo">
+            <h1>SARY'S <span>BOUTIQUE</span></h1>
+        </div>
+        
+        <div class="header__search">
+            <input type="text" id="searchInput" placeholder="Buscar blusas, botas, abrigos...">
+            <button id="searchBtn">🔍</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <aside class="filters">
+            <h3>Filtros</h3>
+            <label for="priceRange">Precio máximo: $<span id="priceVal">200</span></label>
+            <input type="range" id="priceRange" min="0" max="200" step="10" value="200">
+        </aside>
+
+        <section class="products">
+            <div id="productGrid" class="product-grid"></div>
+        </section>
+    </main>
+
+    <div class="cart-summary" id="cartSummary">
+        <div class="cart-summary__icon" onclick="abrirCarrito()" style="cursor: pointer;">
+            🛒 <span id="cartCount">0</span>
+        </div>
+        <button class="cart-summary__btn" onclick="enviarPedido()">Reservar Pedido</button>
+    </div>
+
+    <div id="cartModal" class="cart-modal">
+        <div class="cart-modal__content">
+            <span class="cart-modal__close" onclick="cerrarCarrito()">&times;</span>
+            <h2>Tu Pedido ✨</h2>
+            <hr>
+            <div id="cartItems" class="cart-modal__items">
+                </div>
+            <div class="cart-modal__footer">
+                <div class="cart-total">
+                    <span>Total estimado:</span>
+                    <strong id="cartTotal">$0.00</strong>
+                </div>
+                <button class="btn-whatsapp" onclick="enviarPedido()">
+                    Confirmar por WhatsApp 💬
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

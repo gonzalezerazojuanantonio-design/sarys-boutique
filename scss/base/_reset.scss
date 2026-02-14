@@ -1,0 +1,31 @@
+@use '../abstracts/variables' as *;
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; // Esto evita que los bordes agranden tus cajas
+}
+
+body {
+    line-height: 1.6;
+    background-color: $color-bg-light; // Usamos tu blanco hueso
+    color: $color-text-main;
+    font-family: $font-main;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    background: none;
+    font-family: inherit;
+}
+
+input {
+    font-family: inherit;
+    outline: none;
+}
